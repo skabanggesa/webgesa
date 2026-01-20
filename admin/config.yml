@@ -1,0 +1,121 @@
+backend:
+  name: git-gateway
+  branch: main # Pastikan branch utama di GitHub anda bernama 'main'
+
+media_folder: "img/uploads" # Lokasi gambar disimpan dalam folder projek
+public_folder: "img/uploads" # Lokasi gambar dibaca oleh HTML
+
+# Ini supaya data disimpan sebagai JSON, bukan Markdown
+slug:
+  encoding: "ascii"
+  clean_accents: true
+
+collections:
+  # 1. TAB UTAMA (Info Sekolah)
+  - name: "info"
+    label: "Info Sekolah"
+    files:
+      - name: "profil"
+        label: "Profil & Sejarah"
+        file: "content/info.json"
+        fields:
+          - {label: "Pautan Google Map (Embed URL)", name: "map_url", widget: "string"}
+          - {label: "Sejarah Sekolah", name: "sejarah", widget: "markdown"}
+
+  # 2. TAB ORGANISASI (Data Staf)
+  - name: "staf"
+    label: "Pengurusan Staf"
+    files:
+      - name: "senarai_staf"
+        label: "Senarai Staf"
+        file: "content/staf.json"
+        fields:
+          - label: "Senarai Guru & AKP"
+            name: "staf_list"
+            widget: "list"
+            fields:
+              - {label: "Nama Penuh", name: "nama", widget: "string"}
+              - {label: "Gambar Profil", name: "gambar", widget: "image"}
+              - {label: "Opsyen (Cth: Bahasa Melayu)", name: "opsyen", widget: "string"}
+              - {label: "Gred (Cth: DG44)", name: "gred", widget: "select", options: ["DG32", "DG34", "DG38", "DG41", "DG42", "DG44", "DG48", "DG52", "DG54", "AKP"]}
+              - {label: "Jawatan Khas (Jika ada)", name: "jawatan", widget: "string", required: false}
+
+  # 3. TAB KURIKULUM
+  - name: "kurikulum"
+    label: "Kurikulum"
+    files:
+      - name: "data_kurikulum"
+        label: "Data Kurikulum"
+        file: "content/kurikulum.json"
+        fields:
+          - label: "Takwim Kurikulum"
+            name: "takwim"
+            widget: "list"
+            fields:
+              - {label: "Tarikh", name: "tarikh", widget: "datetime", format: "DD MMM YYYY"}
+              - {label: "Aktiviti", name: "aktiviti", widget: "string"}
+          - label: "Jawatankuasa Kurikulum"
+            name: "jawatankuasa"
+            widget: "list"
+            fields:
+              - {label: "Nama Unit", name: "unit", widget: "string"}
+              - {label: "Ketua/Penyelaras", name: "ketua", widget: "string"}
+
+  # 4. TAB HEM
+  - name: "hem"
+    label: "Hal Ehwal Murid (HEM)"
+    files:
+      - name: "data_hem"
+        label: "Data HEM"
+        file: "content/hem.json"
+        fields:
+          - label: "Takwim HEM"
+            name: "takwim"
+            widget: "list"
+            fields:
+              - {label: "Tarikh", name: "tarikh", widget: "datetime", format: "DD MMM YYYY"}
+              - {label: "Aktiviti", name: "aktiviti", widget: "string"}
+          - label: "Jawatankuasa HEM"
+            name: "jawatankuasa"
+            widget: "list"
+            fields:
+              - {label: "Nama Unit", name: "unit", widget: "string"}
+              - {label: "Ketua/Penyelaras", name: "ketua", widget: "string"}
+
+  # 5. TAB KOKURIKULUM
+  - name: "koko"
+    label: "Kokurikulum"
+    files:
+      - name: "data_koko"
+        label: "Data Kokurikulum"
+        file: "content/koko.json"
+        fields:
+          - label: "Takwim Kokurikulum"
+            name: "takwim"
+            widget: "list"
+            fields:
+              - {label: "Tarikh", name: "tarikh", widget: "datetime", format: "DD MMM YYYY"}
+              - {label: "Aktiviti", name: "aktiviti", widget: "string"}
+          - label: "Jawatankuasa Kokurikulum"
+            name: "jawatankuasa"
+            widget: "list"
+            fields:
+              - {label: "Nama Unit (Kelab/Sukan)", name: "unit", widget: "string"}
+              - {label: "Ketua/Penyelaras", name: "ketua", widget: "string"}
+
+  # 6. TAB GALERI
+  - name: "galeri"
+    label: "Galeri Sekolah"
+    files:
+      - name: "album"
+        label: "Album Media"
+        file: "content/galeri.json"
+        fields:
+          - label: "Media (Gambar/Video)"
+            name: "items"
+            widget: "list"
+            fields:
+              - {label: "Tajuk", name: "tajuk", widget: "string"}
+              - {label: "Jenis Media", name: "jenis", widget: "select", options: ["Gambar", "Video YouTube"]}
+              - {label: "Upload Gambar (Jika pilih Gambar)", name: "file_gambar", widget: "image", required: false}
+              - {label: "ID Video YouTube (Jika pilih Video)", name: "video_id", widget: "string", required: false, hint: "Contoh: dQw4w9WgXcQ"}
